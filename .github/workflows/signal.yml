@@ -1,1 +1,35 @@
+name: gold-signals
 
+on:
+  schedule:
+    - cron: "2,17,32,47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gold-signals
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for a signal
+        run: python3 bot.py
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TWELVE_KEY: ${{ secrets.TWELVE_KEY }}
+          TEST: ${{ github.event_name == 'workflow_dispatch' }}
+      - name: Save signal history
+        if: always()
+        run: |
+          [ -f signals.csv ] || exit 0
+          git config user.name "signal-bot"
+          git config user.email "signal-bot@users.noreply.github.com"
+          git add signals.csv
+          git diff --cached --quiet && exit 0
+          git commit -m "New signal"
+          git push
