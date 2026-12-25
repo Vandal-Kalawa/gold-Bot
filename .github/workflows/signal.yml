@@ -19,9 +19,9 @@ jobs:
       - name: Check for a signal
         run: python3 bot.py
         env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TWELVE_KEY: ${{ secrets.TWELVE_KEY }}
+          TELEGRAM_TOKEN: ${{ 9045188387:AAGUabmbCIG_EQ3caUZzk3t0EGwYwHJwHXY }}
+          TELEGRAM_CHAT_ID: ${{ 9045188387:AAGUabmbCIG_EQ3caUZzk3t0EGwYwHJwHXY }}
+          TWELVE_KEY: ${{ 6ce51f6bb5c64dc79b17fc0266dd7bb1 }}
           TEST: ${{ github.event_name == 'workflow_dispatch' }}
       - name: Save signal history
         if: always()
